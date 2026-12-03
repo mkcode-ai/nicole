@@ -1,0 +1,26 @@
+# Segredos: a chave do WaveSpeed fica só no notebook
+config.local.json
+*.local.json
+.env
+.env.*
+
+# Dados do app (fotos geradas, roupas, fotos dela, banco, backups)
+app/dados/
+app/dados-teste/
+
+# Fotos da Nicole e o modelo treinado (grandes e pessoais): só no notebook
+referencias/
+*.safetensors
+
+# Outros materiais que não são deste código
+Studio/
+.playwright-mcp/
+app/.impeccable/mocks/
+app/.impeccable/hook.cache.json
+
+# Sistema
+node_modules/
+Thumbs.db
+desktop.ini
+.DS_Store
+*.log

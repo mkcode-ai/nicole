@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/pagina/index.html"
+        ],
+        "createdAt": "2026-12-02T05:44:19.394Z",
+        "reason": "Claude: falso positivo, detector cruza tokens do tema claro com o escuro; cada tema conferido em separado (texto #5f5953/#1f1d1b em claro, #aaa39b/#f1eee9 em escuro)"
+      }
+    ]
+  }
+}

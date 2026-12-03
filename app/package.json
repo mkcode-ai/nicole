@@ -1,0 +1,12 @@
+{
+  "name": "nicole-estudio",
+  "private": true,
+  "description": "Estúdio local da Nicole: pedido em português, preço antes, conferir, galeria e histórico.",
+  "type": "commonjs",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "start": "node servidor.js",
+    "teste": "node --test --test-concurrency=1 \"testes/*.test.js\"",
+    "test": "node --test --test-concurrency=1 \"testes/*.test.js\""
+  }
+}

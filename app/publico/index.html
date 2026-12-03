@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#121212">
+<meta name="color-scheme" content="dark">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Nicole">
+<title>Nicole · Estúdio</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icone-180.png">
+<link rel="preload" href="/fontes/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/estilo.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<svg class="sprite" aria-hidden="true">
+  <symbol id="i-estudio" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="2.5"/><circle cx="12" cy="13" r="3.6"/><path d="M8.5 6l1.4-2.2h4.2L15.5 6"/></symbol>
+  <symbol id="i-conferir" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="9" rx="1"/><rect x="13.5" y="3.5" width="7" height="9" rx="1"/><path d="M4 16.5h16M4 20h10"/></symbol>
+  <symbol id="i-galeria" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="2"/><path d="M3.5 16l5-5 4 4 2.5-2.5 5.5 5.5"/><circle cx="15.5" cy="8.5" r="1.6"/></symbol>
+  <symbol id="i-historico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-engrenagem" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.6M12 18.6v2.6M21.2 12h-2.6M5.4 12H2.8M18.5 5.5l-1.8 1.8M7.3 16.7l-1.8 1.8M18.5 18.5l-1.8-1.8M7.3 7.3L5.5 5.5"/></symbol>
+  <symbol id="i-fechar" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-voltar" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-avancar" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+  <symbol id="i-comparar" viewBox="0 0 24 24"><rect x="3" y="4" width="7.5" height="16" rx="1"/><rect x="13.5" y="4" width="7.5" height="16" rx="1"/></symbol>
+  <symbol id="i-repetir" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 0 1 13-5.1L20 9.5M20 4.5v5h-5M19.5 12a7.5 7.5 0 0 1-13 5.1L4 14.5M4 19.5v-5h5"/></symbol>
+  <symbol id="i-baixar" viewBox="0 0 24 24"><path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14"/></symbol>
+  <symbol id="i-lixo" viewBox="0 0 24 24"><path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13"/></symbol>
+  <symbol id="i-mais" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-cabide" viewBox="0 0 24 24"><path d="M12 7.2V6.6a2.1 2.1 0 1 0-2.1-2.1"/><path d="M12 7.2l8.6 6.3c.9.7.4 2-.7 2H4.1c-1.1 0-1.6-1.3-.7-2L12 7.2z"/><path d="M7 18.5h10"/></symbol>
+  <symbol id="i-retrato" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="10" r="3.2"/><path d="M6.5 21c.8-3.4 3-5.2 5.5-5.2s4.7 1.8 5.5 5.2"/></symbol>
+  <symbol id="i-cadeado" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3"/></symbol>
+</svg>
+
+<svg class="filtros-svg" aria-hidden="true" focusable="false">
+  <filter id="lapis" x="-10%" y="-10%" width="120%" height="120%">
+    <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="7" result="ruido"/>
+    <feDisplacementMap in="SourceGraphic" in2="ruido" scale="2.2" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</svg>
+
+<!-- Entrada com PIN (só pelo celular) -->
+<section id="tela-pin" class="pin" hidden>
+  <div class="pin-caixa">
+    <svg class="ic ic-grande"><use href="#i-cadeado"/></svg>
+    <h1 class="pin-titulo">Nicole</h1>
+    <p id="pin-texto" class="pin-texto">Digite o PIN de 6 números.</p>
+    <form id="form-pin" class="pin-form" autocomplete="off">
+      <label class="oculto" for="campo-pin">PIN</label>
+      <input id="campo-pin" class="pin-campo" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="one-time-code" required>
+      <button class="btn btn-acao btn-cheio" type="submit">Entrar</button>
+    </form>
+    <p id="pin-erro" class="aviso-erro" role="alert" hidden></p>
+  </div>
+</section>
+
+<div id="app" class="app" hidden>
+  <header class="topo">
+    <h1 class="marca">Nicole</h1>
+    <p class="gasto" id="gasto" aria-live="polite"></p>
+  </header>
+  <p id="faixa-teste" class="faixa-teste" hidden>Modo de teste: as fotos são de exemplo e nada é cobrado.</p>
+  <p id="faixa-motor" class="faixa-erro" role="alert" hidden></p>
+
+  <main id="principal">
+    <!-- ESTÚDIO -->
+    <section id="parte-estudio" class="parte" data-parte="estudio" aria-labelledby="t-estudio">
+      <h2 id="t-estudio" class="oculto">Estúdio</h2>
+      <div class="tira" id="tira" aria-label="Últimas fotos"></div>
+
+      <form id="form-pedido" class="pedido" autocomplete="off">
+        <label class="rotulo" for="campo-texto">Novo pedido</label>
+        <div class="cartao">
+          <textarea id="campo-texto" class="campo-texto" rows="3" maxlength="600" placeholder="Ex.: biquíni vermelho na praia, de costas, fim de tarde"></textarea>
+          <div class="anexos" id="anexos">
+          <div class="base" id="base">
+            <input type="file" id="arquivo-base" class="oculto" accept="image/*" tabindex="-1" aria-hidden="true">
+            <button type="button" class="roupa-anexar" id="btn-foto-dela"><svg class="ic"><use href="#i-retrato"/></svg><span>Foto dela <small>troca só a roupa</small></span></button>
+            <div class="roupa-cartao" id="base-cartao" hidden>
+              <span id="base-miniatura" class="roupa-miniatura"></span>
+              <div class="roupa-info">
+                <b class="roupa-titulo" id="base-titulo">Foto dela</b>
+                <span id="base-texto" class="roupa-texto" aria-live="polite"></span>
+              </div>
+              <button type="button" class="btn btn-icone" id="btn-tirar-base" aria-label="Remover a foto dela"><svg class="ic"><use href="#i-fechar"/></svg></button>
+              <div class="andamento-lugar" id="base-andamento"></div>
+            </div>
+          </div>
+          <div class="roupa" id="roupa">
+            <input type="file" id="arquivo-roupa" class="oculto" accept="image/*" tabindex="-1" aria-hidden="true">
+            <button type="button" class="roupa-anexar" id="btn-anexar-roupa"><svg class="ic"><use href="#i-cabide"/></svg><span>Anexar roupa <small>foto da peça: ela veste</small></span></button>
+            <div class="roupa-cartao" id="roupa-cartao" hidden>
+              <span id="roupa-miniatura" class="roupa-miniatura"></span>
+              <div class="roupa-info">
+                <b class="roupa-titulo">Roupa da foto</b>
+                <span id="roupa-texto" class="roupa-texto" aria-live="polite"></span>              </div>
+              <button type="button" class="btn btn-icone" id="btn-tirar-roupa" aria-label="Remover a roupa anexada"><svg class="ic"><use href="#i-fechar"/></svg></button>
+              <button type="button" class="btn btn-fantasma roupa-separar" id="btn-separar-roupa" hidden></button>
+              <button type="button" class="btn btn-fantasma roupa-separar" id="btn-original-roupa" hidden>Voltar à foto original</button>
+              <div class="andamento-lugar" id="roupa-andamento"></div>
+            </div>
+          </div>
+          </div>
+          <div class="pedido-acoes">
+            <button type="submit" class="btn btn-claro" id="btn-entender">Entender pedido</button>
+            <button type="button" class="btn btn-fantasma" id="btn-prontos">Pedidos prontos</button>
+          </div>
+          <div class="andamento-lugar" id="pedido-andamento"></div>
+          <div id="entendido" class="entendido" hidden>
+            <p class="entendido-titulo">O app entendeu:</p>
+            <div class="etiquetas" id="etiquetas"></div>
+            <p id="completei" class="completei" hidden></p>
+          </div>
+          <div class="etiquetas etiquetas-inicio" id="etiquetas-inicio">
+            <span class="etiquetas-dica">ou comece tocando:</span>
+          </div>
+          <p class="fixo" id="fixo">Rosto, corpo e cabelo vêm fixos da Nicole</p>
+          <p id="aviso-pedido" class="aviso-erro" role="alert" hidden></p>
+          <div class="qtd" role="radiogroup" aria-label="Quantas fotos">
+            <button type="button" role="radio" aria-checked="true" data-qtd="1" class="ligado">1 foto</button>
+            <button type="button" role="radio" aria-checked="false" data-qtd="2">2 fotos</button>
+            <button type="button" role="radio" aria-checked="false" data-qtd="4">4 fotos</button>
+          </div>
+          <p class="formato-linha" id="formato-base" hidden>Formato <b id="formato-base-valor">igual ao da foto dela</b> · pose, lugar e luz iguais</p>
+          <p class="formato-linha" id="formato-linha">Formato <b id="formato-atual">9:16</b> · Ousadia <b id="ousadia-atual">sensual</b> · <button type="button" class="link-ajustes" id="btn-ir-ajustes">mudar</button></p>
+        </div>
+        <div class="pagar">
+          <div class="preco" id="preco" aria-live="polite">
+            <span class="preco-rotulo">preço</span>
+            <b class="preco-valor">—</b>
+            <span class="preco-teto">entenda o pedido primeiro</span>
+          </div>
+          <button type="button" class="btn btn-acao btn-gerar" id="btn-gerar" disabled>Gerar 1 foto</button>
+        </div>
+        <div class="andamento-lugar" id="gerar-andamento"></div>
+        <p id="aviso-gerar" class="aviso-gerar" role="alert" hidden></p>
+      </form>
+    </section>
+
+    <!-- CONFERIR -->
+    <section id="parte-conferir" class="parte" data-parte="conferir" aria-labelledby="t-conferir" hidden>
+      <div class="cabeca">
+        <h2 id="t-conferir" class="titulo">Conferir</h2>
+        <p class="sutil">Toque na foto para ver de perto. Confira rosto, mãos, corpo e joias.</p>
+      </div>
+      <div class="folha" id="folha-conferir"></div>
+    </section>
+
+    <!-- GALERIA -->
+    <section id="parte-galeria" class="parte" data-parte="galeria" aria-labelledby="t-galeria" hidden>
+      <div class="cabeca">
+        <h2 id="t-galeria" class="titulo">Galeria</h2>
+        <p class="sutil" id="galeria-conta"></p>
+      </div>
+      <div class="folha folha-galeria" id="folha-galeria"></div>
+    </section>
+
+    <!-- HISTÓRICO -->
+    <section id="parte-historico" class="parte" data-parte="historico" aria-labelledby="t-historico" hidden>
+      <div class="cabeca cabeca-linha">
+        <h2 id="t-historico" class="titulo">Histórico</h2>
+        <button type="button" class="btn btn-icone" id="btn-ajustes" aria-label="Ajustes"><svg class="ic"><use href="#i-engrenagem"/></svg></button>
+      </div>
+      <div class="filtros" role="tablist" aria-label="Filtro do histórico">
+        <button type="button" role="tab" data-filtro="todas" aria-selected="true">Todas</button>
+        <button type="button" role="tab" data-filtro="aprovadas" aria-selected="false">Aprovadas</button>
+        <button type="button" role="tab" data-filtro="reprovadas" aria-selected="false">Reprovadas</button>
+        <button type="button" role="tab" data-filtro="erro" aria-selected="false">Com erro</button>
+      </div>
+      <div id="lista-historico" class="historico"></div>
+    </section>
+
+    <!-- AJUSTES -->
+    <section id="parte-ajustes" class="parte" data-parte="ajustes" aria-labelledby="t-ajustes" hidden>
+      <div class="cabeca cabeca-linha">
+        <button type="button" class="btn btn-icone" id="btn-sair-ajustes" aria-label="Voltar ao histórico"><svg class="ic"><use href="#i-voltar"/></svg></button>
+        <h2 id="t-ajustes" class="titulo">Ajustes</h2>
+      </div>
+      <div class="ajustes">
+        <div class="cartao">
+          <h3 class="subtitulo">Saldo no WaveSpeed</h3>
+          <p class="saldo" id="saldo">—</p>
+          <button type="button" class="btn btn-fantasma" id="btn-saldo">Conferir agora</button>
+        </div>
+        <div class="cartao">
+          <h3 class="subtitulo">Motor</h3>
+          <div id="lista-motores" class="opcoes" role="radiogroup" aria-label="Motor"></div>
+        </div>
+        <div class="cartao">
+          <h3 class="subtitulo">Ousadia</h3>
+          <p class="sutil">Quanto a roupa e a pose ficam provocantes. Ela sempre sai vestida; nudez continua bloqueada.</p>
+          <div id="lista-ousadia" class="opcoes" role="radiogroup" aria-label="Ousadia"></div>
+        </div>
+        <form class="cartao" id="form-orcamento">
+          <h3 class="subtitulo"><label for="campo-orcamento">Orçamento do mês (US$)</label></h3>
+          <p class="sutil">Se uma geração passar disso, o app pede um toque a mais. 0 desliga o aviso.</p>
+          <div class="linha-campo">
+            <input id="campo-orcamento" class="campo" type="number" inputmode="decimal" min="0" max="1000" step="0.5">
+            <button class="btn btn-claro" type="submit">Salvar</button>
+          </div>
+        </form>
+        <div class="cartao">
+          <h3 class="subtitulo">Formato da foto</h3>
+          <div id="lista-formatos" class="opcoes" role="radiogroup" aria-label="Formato"></div>
+        </div>
+        <form class="cartao" id="form-novo-pin">
+          <h3 class="subtitulo"><label for="campo-novo-pin">PIN do celular</label></h3>
+          <p class="sutil" id="pin-situacao"></p>
+          <div class="linha-campo" id="linha-novo-pin">
+            <input id="campo-novo-pin" class="campo" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="6 números" autocomplete="new-password">
+            <button class="btn btn-claro" type="submit">Salvar PIN</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <nav class="barra" aria-label="Partes do app">
+    <button type="button" data-ir="estudio" aria-current="page"><svg class="ic"><use href="#i-estudio"/></svg><span>Estúdio</span></button>
+    <button type="button" data-ir="conferir"><svg class="ic"><use href="#i-conferir"/></svg><span>Conferir</span><b class="contador" id="contador-conferir" hidden></b></button>
+    <button type="button" data-ir="galeria"><svg class="ic"><use href="#i-galeria"/></svg><span>Galeria</span></button>
+    <button type="button" data-ir="historico"><svg class="ic"><use href="#i-historico"/></svg><span>Histórico</span></button>
+  </nav>
+</div>
+
+<!-- Folha de baixo: sugestões, pedidos prontos, motivo da reprovação, confirmações -->
+<dialog id="folha" class="folha-baixo" aria-labelledby="folha-titulo">
+  <div class="folha-alca" aria-hidden="true"></div>
+  <div class="folha-cabeca">
+    <h2 id="folha-titulo" class="subtitulo"></h2>
+    <button type="button" class="btn btn-icone" data-fechar-folha aria-label="Fechar"><svg class="ic"><use href="#i-fechar"/></svg></button>
+  </div>
+  <div id="folha-corpo" class="folha-corpo"></div>
+</dialog>
+
+<!-- Foto em tela cheia -->
+<dialog id="visor" class="visor" aria-label="Foto em tela cheia">
+  <div class="visor-topo">
+    <button type="button" class="btn btn-icone" data-fechar-visor aria-label="Fechar"><svg class="ic"><use href="#i-fechar"/></svg></button>
+    <p class="visor-num" id="visor-num"></p>
+    <div class="visor-modos" role="tablist" aria-label="Ver">
+      <button type="button" role="tab" data-modo="so" aria-selected="true">Foto</button>
+      <button type="button" role="tab" data-modo="nicole" aria-selected="false">× Nicole</button>
+      <button type="button" role="tab" data-modo="aprovadas" aria-selected="false">× Aprovadas</button>
+    </div>
+  </div>
+  <div class="visor-palco" id="visor-palco"></div>
+  <div class="visor-baixo" id="visor-baixo"></div>
+</dialog>
+
+<div id="aviso-desfazer" class="desfazer" role="status" hidden>
+  <span id="desfazer-texto"></span>
+  <button type="button" class="btn btn-fantasma" id="btn-desfazer">Desfazer</button>
+</div>
+<div id="aviso-geral" class="aviso-geral" role="alert" hidden></div>
+<noscript><p class="faixa-erro">O app precisa de JavaScript ligado no navegador.</p></noscript>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "modelo": "bytedance/seedream-v5.5/edit",
+  "resolucao": "2k",
+  "arquivo": "jpeg",
+  "imagens": [
+    "1-rosto.jpg",
+    "2-frente.jpg",
+    "3-costas-sala.jpg",
+    "8-tres-quartos.jpg"
+  ],
+  "textoFixo": "Images 1 to 4 show the same woman, Nicole, a 23-year-old adult. Image 1 is her face; images 2, 3 and 4 show her body from the front, the back and a three-quarter view. Keep her face exactly as in image 1: slim oval face, brown eyes with long lashes, well-shaped brown eyebrows, straight nose, full pink lips with a soft closed-mouth smile, light freckles and soft natural makeup. Same hair: very long straight blonde hair with darker brown roots, parted in the middle. Keep her body exactly as in images 2 to 4: curvy figure with a full large bust, narrow waist, wide hips, big round glutes, thick soft thighs and a soft smooth belly. Only her face and body come from the images; the clothes, the plain wall and the floor of the references stay out of the new photo. Jewelry: thin gold necklace with a small pendant, a wide gold bangle and a thin red string bracelet on one wrist, short nude nails. Style: casual amateur smartphone photo, real Instagram influencer look, natural light, natural skin texture.",
+  "origem": ".planning/2026-12-02-etapa-3-motor/prompts.md (parte fixa do motor A, aprovada em 02/12/2026)"
+}
